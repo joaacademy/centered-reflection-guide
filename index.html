@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Before You Lost Her — Joa Academy PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --plum:#614051;--plum-mid:#6e4a5e;--plum-light:#7a5470;
+  --mauve:#b28f8f;--mauve-light:#c4a8a8;--mauve-pale:rgba(178,143,143,0.12);--mauve-border:rgba(178,143,143,0.28);
+  --cream:#f2ebe2;--white:#fff;--muted:#9e8282;--border:#e0d5cc;
+  --text:#4a3840;--text-light:#7a6068;
+  --success:#34a876;--success-pale:rgba(52,168,118,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--plum);min-height:100vh}
+textarea,input[type=text]{font-family:'Inter',sans-serif}
+
+/* ── STICKY PROGRESS BAR ── */
+.prog-bar-wrap{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--plum);height:52px;display:flex;align-items:center;padding:0 20px;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.prog-bar-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.prog-bar-track{flex:1;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden}
+.prog-bar-fill{height:100%;background:var(--mauve-light);border-radius:2px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.prog-bar-pct{font-size:11px;font-weight:700;color:var(--mauve-light);letter-spacing:1px;white-space:nowrap;min-width:36px;text-align:right}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;padding-top:52px}
+.screen.active{display:block}
+
+/* ── WELCOME ── */
+.welcome{min-height:100vh;display:flex;flex-direction:column}
+.welcome-hero{background:linear-gradient(170deg,var(--plum) 0%,var(--plum-mid) 55%,var(--plum-light) 100%);padding:64px 32px 56px;text-align:center;position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center}
+.welcome-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(178,143,143,0.1) 0%,transparent 60%);pointer-events:none}
+.welcome-inner{position:relative;z-index:1;max-width:580px;margin:0 auto}
+.wb-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(178,143,143,0.15);border:1px solid rgba(178,143,143,0.3);color:var(--mauve-light);font-size:9px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:24px}
+.wb-eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--mauve-light)}
+.welcome-title{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,62px);font-weight:800;color:#fff;line-height:1.0;margin-bottom:16px;letter-spacing:-1px}
+.welcome-title em{font-style:italic;background:linear-gradient(90deg,var(--mauve-light),#ddc8c8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.welcome-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.5vw,22px);color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:32px}
+.welcome-meta{display:flex;justify-content:center;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:8px 18px;font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:.5px}
+.meta-pill-icon{font-size:14px}
+.start-btn{display:inline-flex;align-items:center;gap:10px;background:var(--mauve);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:18px 48px;border-radius:50px;border:none;cursor:pointer;transition:all .2s}
+.start-btn:hover{background:var(--mauve-light);transform:translateY(-2px)}
+
+/* ── RETURN BANNER ── */
+.return-banner{background:rgba(178,143,143,0.1);border:1px solid var(--mauve-border);border-radius:14px;padding:18px 22px;display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:580px;margin:24px auto 0}
+.return-banner.visible{display:flex}
+.return-text{font-size:14px;color:#fff;line-height:1.5}
+.return-text strong{color:var(--mauve-light)}
+.return-btns{display:flex;gap:8px;flex-shrink:0}
+.return-btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:9px 20px;border-radius:50px;cursor:pointer;transition:all .15s}
+.return-btn.yes{background:var(--mauve);color:#fff;border:none}
+.return-btn.no{background:transparent;color:rgba(255,255,255,0.4);border:1.5px solid rgba(255,255,255,0.2)}
+
+/* ── WORKBOOK LAYOUT ── */
+.workbook{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:32px}
+.section-num{font-size:10px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--mauve);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.section-num::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--plum);line-height:1.2;margin-bottom:10px}
+.section-title em{font-style:italic;background:linear-gradient(90deg,var(--plum-light),var(--mauve));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2vw,19px);color:var(--text-light);line-height:1.6}
+
+/* STEP CARD */
+.step-card{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:26px 24px;margin-bottom:16px;transition:border-color .2s,box-shadow .2s}
+.step-card:focus-within{border-color:var(--mauve);box-shadow:0 0 0 3px rgba(178,143,143,0.1)}
+.step-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.step-label-dot{width:6px;height:6px;border-radius:50%;background:var(--mauve);flex-shrink:0}
+.step-q{font-size:15px;font-weight:600;color:var(--plum);line-height:1.5;margin-bottom:14px}
+.step-body{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:14px}
+
+/* TEXT ENTRY */
+.wb-textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:14px;color:var(--plum);background:var(--cream);resize:vertical;min-height:100px;transition:border-color .2s,background .2s;outline:none;line-height:1.65}
+.wb-textarea:focus{border-color:var(--mauve);background:#fff}
+.wb-textarea::placeholder{color:var(--muted)}
+.char-hint{font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+
+/* MULTIPLE CHOICE */
+.mc-options{display:flex;flex-direction:column;gap:8px}
+.mc-option{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.mc-option:hover{border-color:var(--mauve);background:var(--mauve-pale)}
+.mc-option.selected{border-color:var(--mauve);background:var(--mauve-pale)}
+.mc-option.selected .mc-circle{background:var(--mauve);border-color:var(--mauve)}
+.mc-option.selected .mc-circle::after{opacity:1}
+.mc-circle{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;position:relative;transition:all .15s}
+.mc-circle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
+.mc-label{font-size:14px;color:var(--text);line-height:1.4}
+
+/* MULTI SELECT */
+.ms-option{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.ms-option:hover{border-color:var(--mauve);background:var(--mauve-pale)}
+.ms-option.selected{border-color:var(--mauve);background:var(--mauve-pale)}
+.ms-check{width:18px;height:18px;border-radius:4px;border:2px solid var(--border);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:11px;color:transparent}
+.ms-option.selected .ms-check{background:var(--mauve);border-color:var(--mauve);color:#fff}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.check-item:hover{border-color:var(--mauve)}
+.check-item.checked{background:var(--success-pale);border-color:rgba(52,168,118,0.3)}
+.check-item.checked .check-box{background:var(--success);border-color:var(--success);color:#fff}
+.check-item.checked .check-text{text-decoration:line-through;color:var(--muted)}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .15s;margin-top:1px}
+.check-text{font-size:14px;color:var(--text);line-height:1.5}
+
+/* SCALE */
+.scale-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.scale-btn{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.scale-btn:hover{border-color:var(--mauve);color:var(--mauve)}
+.scale-btn.selected{background:var(--plum);border-color:var(--plum);color:#fff}
+.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.3px}
+
+/* EXPANDABLE */
+.expand-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 0;border-bottom:1px solid var(--border);user-select:none}
+.expand-toggle-label{font-size:14px;font-weight:600;color:var(--plum)}
+.expand-icon{font-size:18px;color:var(--mauve);transition:transform .2s;font-weight:300;line-height:1}
+.expand-icon.open{transform:rotate(45deg)}
+.expand-body{display:none;padding:14px 0 4px;font-size:14px;color:var(--text);line-height:1.72;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px}
+.expand-body.open{display:block}
+
+/* TAKEAWAY */
+.takeaway-card{background:var(--plum);border-radius:16px;padding:28px 26px;margin-top:24px;position:relative;overflow:hidden}
+.takeaway-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mauve)}
+.takeaway-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--mauve-light);margin-bottom:10px}
+.takeaway-q{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.3}
+.wb-textarea-dark{width:100%;border:1.5px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,0.07);resize:vertical;min-height:90px;outline:none;transition:border-color .2s;line-height:1.65}
+.wb-textarea-dark:focus{border-color:var(--mauve-light)}
+.wb-textarea-dark::placeholder{color:rgba(255,255,255,0.3)}
+
+/* NAV BTNS */
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:12px}
+.nav-btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;border-radius:50px;cursor:pointer;transition:all .2s}
+.nav-btn.back{background:var(--white);color:var(--plum);border:1.5px solid var(--border)}
+.nav-btn.back:hover{border-color:var(--plum)}
+.nav-btn.next{background:var(--plum);color:#fff;border:none}
+.nav-btn.next:hover{background:var(--mauve);color:#fff}
+.section-dots{display:flex;gap:6px;align-items:center}
+.section-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .2s;border:none;padding:0;cursor:pointer}
+.section-dot.done{background:var(--mauve)}
+.section-dot.active{background:var(--plum);width:22px;border-radius:4px}
+
+/* SUMMARY */
+.summary-section{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:28px 24px;margin-bottom:16px}
+.summary-section-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--plum);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.summary-item{padding:12px 0;border-bottom:1px solid var(--cream);font-size:14px;color:var(--text);line-height:1.65}
+.summary-item:last-child{border-bottom:none}
+.summary-item-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.summary-item-val{color:var(--plum)}
+.summary-empty{font-style:italic;font-size:13px;color:var(--muted)}
+.action-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--cream);font-size:14px;color:var(--text)}
+.action-item:last-child{border-bottom:none}
+.action-dot{width:6px;height:6px;border-radius:50%;background:var(--mauve);flex-shrink:0;margin-top:6px}
+
+/* CTA */
+.cta-block{background:var(--plum);border-radius:20px;padding:44px 32px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(178,143,143,0.2)}
+.cta-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mauve)}
+.cta-eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:rgba(242,235,226,0.75);margin-bottom:20px;display:block;line-height:1.5;max-width:480px;margin-left:auto;margin-right:auto}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,28px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:28px}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(178,143,143,0.35),0 0 40px rgba(178,143,143,0.12)}50%{box-shadow:0 0 32px rgba(178,143,143,0.6),0 0 64px rgba(178,143,143,0.2)}}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--mauve);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 36px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;animation:glow 2.5s ease-in-out infinite;transition:background .2s}
+.cta-btn:hover{background:var(--mauve-light)}
+
+/* QUOTE BLOCK */
+.quote-block{border-left:3px solid var(--mauve);padding:16px 20px;margin:16px 0;background:var(--mauve-pale);border-radius:0 10px 10px 0}
+.quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--plum);line-height:1.6}
+
+/* FOOTER */
+.wb-footer{background:var(--plum);padding:28px 24px;text-align:center}
+.wb-footer::before{content:'';display:block;height:3px;background:var(--mauve);margin-bottom:22px}
+.wb-footer-brand{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:4px;letter-spacing:1px}
+.wb-footer-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--mauve-light);margin-bottom:10px}
+.wb-footer-legal{font-size:11px;color:rgba(255,255,255,0.25);line-height:1.7}
+.wb-footer-legal a{color:var(--mauve-light);text-decoration:none}
+
+@media(max-width:540px){
+  .workbook{padding:28px 16px 60px}
+  .welcome-hero{padding:48px 20px 40px}
+  .step-card{padding:20px 18px}
+  .nav-btns{gap:8px}
+  .nav-btn{padding:12px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="prog-bar-wrap" id="progBarWrap" style="display:none">
+  <div class="prog-bar-title">Before You Lost Her</div>
+  <div class="prog-bar-track"><div class="prog-bar-fill" id="progBarFill" style="width:0%"></div></div>
+  <div class="prog-bar-pct" id="progBarPct">0%</div>
+</div>
+
+<!-- ═══════════════ WELCOME SCREEN ═══════════════ -->
+<div class="screen active" id="screen-welcome">
+  <div class="welcome">
+    <div class="welcome-hero">
+      <div class="welcome-inner">
+        <div class="wb-eyebrow"><span class="wb-eyebrow-dot"></span>Joa Academy PRO · CENTERED</div>
+        <h1 class="welcome-title">Before You<br><em>Lost Her</em></h1>
+        <p class="welcome-sub">A guided reflection on authority, clarity, and self-trust across languages and cultures.</p>
+        <div class="welcome-meta">
+          <div class="meta-pill"><span class="meta-pill-icon">◷</span>20–30 minutes</div>
+          <div class="meta-pill"><span class="meta-pill-icon">◈</span>3 parts · 8 questions</div>
+          <div class="meta-pill"><span class="meta-pill-icon">✦</span>Progress saved automatically</div>
+        </div>
+        <button class="start-btn" onclick="startWorkbook()">Begin the reflection →</button>
+        <div class="return-banner" id="returnBanner">
+          <div class="return-text"><strong>Welcome back.</strong> You have unfinished progress. Would you like to continue where you left off?</div>
+          <div class="return-btns">
+            <button class="return-btn yes" onclick="continueWorkbook()">Continue →</button>
+            <button class="return-btn no" onclick="startFresh()">Start fresh</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 1 — BEFORE ═══════════════ -->
+<div class="screen" id="screen-1">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Part 01 of 03 · Before</div>
+      <h2 class="section-title">Where <em>You Started</em></h2>
+      <p class="section-intro">Before we look at where you are, let's remember where you started.</p>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"People think the hardest part of living abroad is learning the language. It isn't. It's feeling like you lost parts of your personality."</div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 1</div>
+      <div class="step-q">Think back to the version of you who made the decision to leave. Who was she?</div>
+      <div class="step-body">Maybe she was the loud, bubbly, funny one. The outgoing one. The one who always knew exactly what she meant. How would the people who knew her then describe her?</div>
+      <textarea class="wb-textarea" id="s1_q1" placeholder="Write your thoughts here…" oninput="save('s1_q1',this.value)"></textarea>
+    </div>
+
+    <!-- Q2 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 2</div>
+      <div class="step-q">What did she believe about herself — about her intelligence, her voice, her place in a room?</div>
+      <div class="step-body" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px">Think about how smart you are in your own language. In your own culture. Do the people around you now know that version of you?</div>
+      <textarea class="wb-textarea" id="s1_q2" placeholder="Write your thoughts here…" oninput="save('s1_q2',this.value)"></textarea>
+    </div>
+
+    <!-- HOW SHE SHOWED UP -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Quick Reflection</div>
+      <div class="step-q">Which words best describe who she was before? Select all that apply.</div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="s1_ms1">
+        <div class="ms-option" onclick="toggleMS(this,'s1_ms1',0)"><div class="ms-check">✓</div><div class="mc-label">Expressive and direct</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s1_ms1',1)"><div class="ms-check">✓</div><div class="mc-label">Warm and socially at ease</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s1_ms1',2)"><div class="ms-check">✓</div><div class="mc-label">Funny — people laughed with her</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s1_ms1',3)"><div class="ms-check">✓</div><div class="mc-label">Confident in her opinions</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s1_ms1',4)"><div class="ms-check">✓</div><div class="mc-label">Someone who took up space without apologizing</div></div>
+      </div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Part 1 Checkpoint</div>
+      <div class="takeaway-q">In a few words — how would you describe the woman she was, before the adapting began?</div>
+      <textarea class="wb-textarea-dark" id="s1_takeaway" placeholder="Your response…" oninput="save('s1_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo('welcome')">← Back</button>
+      <div class="section-dots" id="dots-1"></div>
+      <button class="nav-btn next" onclick="goTo(2)">Next: The Shift →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 2 — THE SHIFT ═══════════════ -->
+<div class="screen" id="screen-2">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Part 02 of 03 · The Shift</div>
+      <h2 class="section-title">What <em>Changed</em></h2>
+      <p class="section-intro">The loss rarely happens in one moment. It happens in small adjustments that each feel reasonable at the time — toning down, blending in, waiting a little longer before speaking.</p>
+    </div>
+
+    <!-- Q3 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 3</div>
+      <div class="step-q">When did you first notice you had become quieter — or more careful — than you used to be?</div>
+      <div class="step-body" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px">Was there a specific moment? Or did it arrive so gradually you almost didn't notice?</div>
+      <textarea class="wb-textarea" id="s2_q3" placeholder="Write your thoughts here…" oninput="save('s2_q3',this.value)"></textarea>
+    </div>
+
+    <!-- Q4 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 4</div>
+      <div class="step-q">Do you feel like a different person depending on which language you're speaking, or which environment you're in?</div>
+      <div class="step-body" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px">Some women describe feeling expressive and certain in one language — and serious, flat, or unlike themselves in another. Does that resonate?</div>
+      <div class="mc-options" id="s2_mc1">
+        <div class="mc-option" onclick="selectMC('s2_mc1',0)"><div class="mc-circle"></div><div class="mc-label">Yes — I feel this clearly across languages or environments</div></div>
+        <div class="mc-option" onclick="selectMC('s2_mc1',1)"><div class="mc-circle"></div><div class="mc-label">Somewhat — I notice it but can't always explain it</div></div>
+        <div class="mc-option" onclick="selectMC('s2_mc1',2)"><div class="mc-circle"></div><div class="mc-label">Not really — it feels consistent for me</div></div>
+        <div class="mc-option" onclick="selectMC('s2_mc1',3)"><div class="mc-circle"></div><div class="mc-label">I'm not sure yet — I'm still exploring this</div></div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 5</div>
+      <div class="step-q">What do you do differently now compared to before?</div>
+      <div class="step-body">Maybe you wait longer before speaking. Maybe you over-explain your decisions. Maybe you sit quietly and watch others engage — wishing you could too — while they mistake your silence for being meek or unfriendly.</div>
+      <div class="step-body" style="font-weight:600;color:var(--plum)">What has quietly changed?</div>
+      <textarea class="wb-textarea" id="s2_q5" placeholder="Write your thoughts here…" oninput="save('s2_q5',this.value)"></textarea>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Patterns I Recognize</div>
+      <div class="step-q">Which of these feel familiar? Check all that apply.</div>
+      <div class="checklist" id="s2_check1">
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',0)"><div class="check-box">✓</div><div class="check-text">I wait longer before speaking in group settings</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',1)"><div class="check-box">✓</div><div class="check-text">I over-explain or qualify my opinions</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',2)"><div class="check-box">✓</div><div class="check-text">I've stopped telling certain kinds of stories or jokes</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',3)"><div class="check-box">✓</div><div class="check-text">I feel more serious or flat in my second language</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',4)"><div class="check-box">✓</div><div class="check-text">People don't seem to see my full intelligence</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',5)"><div class="check-box">✓</div><div class="check-text">I've started to wonder if the old version of me is still reachable</div></div>
+      </div>
+    </div>
+
+    <!-- SCALE -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Self-Assessment</div>
+      <div class="step-q">Overall, how far do you feel from the version of yourself you were before the shift?</div>
+      <div class="scale-wrap" id="s2_scale1">
+        <button class="scale-btn" onclick="selectScale('s2_scale1',1)">1</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',2)">2</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',3)">3</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',4)">4</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',5)">5</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',6)">6</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',7)">7</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',8)">8</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',9)">9</button>
+        <button class="scale-btn" onclick="selectScale('s2_scale1',10)">10</button>
+      </div>
+      <div class="scale-labels"><span>Still very close to her</span><span>Feels very far away</span></div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Part 2 Checkpoint</div>
+      <div class="takeaway-q">What is the one shift you feel most deeply — the thing that changed the most?</div>
+      <textarea class="wb-textarea-dark" id="s2_takeaway" placeholder="Your response…" oninput="save('s2_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(1)">← Back</button>
+      <div class="section-dots" id="dots-2"></div>
+      <button class="nav-btn next" onclick="goTo(3)">Next: What's Still There →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTION 3 — WHAT'S STILL THERE ═══════════════ -->
+<div class="screen" id="screen-3">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Part 03 of 03 · What's Still There</div>
+      <h2 class="section-title">She <em>Didn't Disappear</em></h2>
+      <p class="section-intro">She didn't disappear. She's been waiting.</p>
+    </div>
+
+    <!-- Q6 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 6</div>
+      <div class="step-q">If you could have one thing back — one quality, one version of yourself, one way of being in a room — what would it be?</div>
+      <textarea class="wb-textarea" id="s3_q6" placeholder="Write your thoughts here…" oninput="save('s3_q6',this.value)"></textarea>
+    </div>
+
+    <!-- Q7 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 7</div>
+      <div class="step-q">Is there a moment recently — however small — where you felt like yourself again? What was happening?</div>
+      <textarea class="wb-textarea" id="s3_q7" placeholder="Write your thoughts here…" oninput="save('s3_q7',this.value)"></textarea>
+    </div>
+
+    <!-- Q8 -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Question 8</div>
+      <div class="step-q">Some women wonder if the original version of themselves is still reachable. If they waited too long. If the environment has changed them permanently.</div>
+      <div class="step-body" style="font-weight:600;color:var(--plum)">Do you ever think that? What would it mean if it weren't true?</div>
+      <div class="expand-toggle" onclick="toggleExpand(this)">
+        <div class="expand-toggle-label">A thought on this →</div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="expand-body">"The woman who packed her bags and left was certain, brave, and whole. She is not gone. She has simply been waiting for the right conditions to come back. That's what this work is about. Not becoming someone new. Not adapting better. Returning to what was never meant to be left behind."</div>
+      <textarea class="wb-textarea" id="s3_q8" placeholder="Write your thoughts here…" style="margin-top:16px" oninput="save('s3_q8',this.value)"></textarea>
+    </div>
+
+    <!-- WHAT'S STILL PRESENT -->
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>What's Still Present</div>
+      <div class="step-q">Which parts of her are still there — even quietly? Select all that feel true.</div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="s3_ms1">
+        <div class="ms-option" onclick="toggleMS(this,'s3_ms1',0)"><div class="ms-check">✓</div><div class="mc-label">My sense of humour is still there — in the right company</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s3_ms1',1)"><div class="ms-check">✓</div><div class="mc-label">My intelligence and clarity haven't gone anywhere</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s3_ms1',2)"><div class="ms-check">✓</div><div class="mc-label">I still have strong opinions — I just don't always voice them</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s3_ms1',3)"><div class="ms-check">✓</div><div class="mc-label">There are moments when she comes back — briefly, naturally</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s3_ms1',4)"><div class="ms-check">✓</div><div class="mc-label">Something in me knows she's still reachable</div></div>
+      </div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Final Reflection</div>
+      <div class="takeaway-q">What is the most important thing you are taking away from this reflection?</div>
+      <textarea class="wb-textarea-dark" id="s3_takeaway" placeholder="Your response…" oninput="save('s3_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(2)">← Back</button>
+      <div class="section-dots" id="dots-3"></div>
+      <button class="nav-btn next" onclick="goToSummary()">See my summary →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SUMMARY SCREEN ═══════════════ -->
+<div class="screen" id="screen-summary">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Your Reflection</div>
+      <h2 class="section-title">What You <em>Uncovered</em></h2>
+      <p class="section-intro">You just did something most people never do. You looked honestly at what changed — and at what is still there underneath it.</p>
+    </div>
+
+    <!-- KEY TAKEAWAYS -->
+    <div class="summary-section">
+      <div class="summary-section-title">✦ Your Checkpoints</div>
+      <div id="summary-takeaways"><p class="summary-empty">Complete the reflection sections to see your checkpoints here.</p></div>
+    </div>
+
+    <!-- REFLECTIONS -->
+    <div class="summary-section">
+      <div class="summary-section-title">◉ Your Reflections</div>
+      <div id="summary-reflections"><p class="summary-empty">Complete the reflection prompts to see them here.</p></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block" style="margin-top:32px">
+      <span class="cta-eyebrow">If this reflection resonated with you, I'd love to invite you to a complimentary conversation — because your story matters.</span>
+      <h2 class="cta-title">Book Your Complimentary Conversation</h2>
+      <a href="https://tidycal.com/joaacademy/clarity-call" target="_blank" class="cta-btn">Book Your Complimentary Conversation →</a>
+    </div>
+
+    <div class="nav-btns" style="margin-top:32px">
+      <button class="nav-btn back" onclick="goTo(3)">← Back</button>
+      <button class="nav-btn next" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="wb-footer">
+    <div class="wb-footer-brand">JOA ACADEMY PRO</div>
+    <div class="wb-footer-tagline">CENTERED</div>
+    <div class="wb-footer-legal">Authority, clarity, and self-trust across languages and cultures<br>
+      <a href="mailto:info@joaacademy.com">info@joaacademy.com</a> · <a href="https://pro.joaacademy.com/home" target="_blank">pro.joaacademy.com</a><br>
+      &copy; 2026 Joa Academy · All rights reserved.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER on all workbook screens -->
+
+<script>
+const LS_KEY = 'bylh_workbook_v1';
+let data = {};
+try { const s = localStorage.getItem(LS_KEY); if(s) data = JSON.parse(s); } catch(e){}
+
+function save(key, val){
+  data[key] = val;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
+  updateProgress();
+}
+function load(key){ return data[key] || ''; }
+
+let currentScreen = 'welcome';
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = typeof id === 'number' ? document.getElementById('screen-'+id) : document.getElementById('screen-'+id);
+  if(el){ el.classList.add('active'); window.scrollTo(0,0); }
+  currentScreen = id;
+  document.getElementById('progBarWrap').style.display = (id === 'welcome') ? 'none' : 'flex';
+  if(typeof id === 'number') renderDots(id);
+  updateProgress();
+  save('_lastScreen', id);
+}
+
+function goTo(id){ showScreen(id); }
+function goToSummary(){ buildSummary(); showScreen('summary'); }
+
+function renderDots(active){
+  for(let i=1;i<=3;i++){
+    const el = document.getElementById('dots-'+i);
+    if(!el) continue;
+    el.innerHTML = '';
+    for(let j=1;j<=3;j++){
+      const d = document.createElement('button');
+      d.className = 'section-dot' + (j===active?' active': j<active?' done':'');
+      d.onclick = ()=>goTo(j);
+      el.appendChild(d);
+    }
+  }
+}
+
+function startWorkbook(){
+  save('_started', Date.now());
+  showScreen(1);
+  restoreAll();
+}
+
+function continueWorkbook(){
+  const last = load('_lastScreen');
+  showScreen(last && last !== 'welcome' ? last : 1);
+  restoreAll();
+}
+
+function startFresh(){
+  data = {};
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  document.getElementById('returnBanner').classList.remove('visible');
+  startWorkbook();
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  if(load('_started')){
+    document.getElementById('returnBanner').classList.add('visible');
+  }
+});
+
+function restoreAll(){
+  document.querySelectorAll('textarea[id]').forEach(el => {
+    const v = load(el.id); if(v) el.value = v;
+  });
+  ['s2_mc1'].forEach(id => {
+    const v = load(id+'_sel');
+    if(v !== '') selectMC(id, parseInt(v), true);
+  });
+  ['s2_scale1'].forEach(id => {
+    const v = load(id+'_sel');
+    if(v) selectScale(id, parseInt(v), true);
+  });
+  ['s2_check1'].forEach(id => {
+    const v = load(id+'_checked');
+    if(v){ const arr = JSON.parse(v);
+      const items = document.querySelectorAll('#'+id+' .check-item');
+      arr.forEach((checked,i)=>{ if(checked && items[i]) items[i].classList.add('checked'); });
+    }
+  });
+  ['s1_ms1','s3_ms1'].forEach(id => {
+    const v = load(id+'_sel');
+    if(v){ const arr = JSON.parse(v);
+      const opts = document.querySelectorAll('#'+id+' .ms-option');
+      arr.forEach((sel,i)=>{ if(sel && opts[i]) opts[i].classList.add('selected'); });
+    }
+  });
+}
+
+function selectMC(groupId, idx, silent){
+  const opts = document.querySelectorAll('#'+groupId+' .mc-option');
+  opts.forEach((o,i)=>o.classList.toggle('selected',i===idx));
+  if(!silent) save(groupId+'_sel', idx);
+}
+
+function selectScale(groupId, val, silent){
+  const btns = document.querySelectorAll('#'+groupId+' .scale-btn');
+  btns.forEach((b,i)=>b.classList.toggle('selected',i+1===val));
+  if(!silent) save(groupId+'_sel', val);
+}
+
+function toggleCheck(el, groupId, idx){
+  el.classList.toggle('checked');
+  const items = document.querySelectorAll('#'+groupId+' .check-item');
+  const state = Array.from(items).map(i=>i.classList.contains('checked'));
+  save(groupId+'_checked', JSON.stringify(state));
+}
+
+function toggleMS(el, groupId, idx){
+  el.classList.toggle('selected');
+  const opts = document.querySelectorAll('#'+groupId+' .ms-option');
+  const state = Array.from(opts).map(o=>o.classList.contains('selected'));
+  save(groupId+'_sel', JSON.stringify(state));
+}
+
+function toggleExpand(toggle){
+  const icon = toggle.querySelector('.expand-icon');
+  const body = toggle.nextElementSibling;
+  icon.classList.toggle('open');
+  body.classList.toggle('open');
+  toggle.querySelector('.expand-toggle-label').textContent = body.classList.contains('open') ? 'Close ↑' : 'A thought on this →';
+}
+
+function updateProgress(){
+  const fields = [
+    's1_q1','s1_q2','s1_ms1_sel','s1_takeaway',
+    's2_q3','s2_mc1_sel','s2_q5','s2_check1_checked','s2_scale1_sel','s2_takeaway',
+    's3_q6','s3_q7','s3_q8','s3_ms1_sel','s3_takeaway'
+  ];
+  const filled = fields.filter(f => {
+    const v = load(f);
+    if(!v) return false;
+    if(v === '[]' || v === 'null') return false;
+    return true;
+  }).length;
+  const pct = Math.round((filled / fields.length) * 100);
+  document.getElementById('progBarFill').style.width = pct+'%';
+  document.getElementById('progBarPct').textContent = pct+'%';
+}
+
+function buildSummary(){
+  const takeawayIds = ['s1_takeaway','s2_takeaway','s3_takeaway'];
+  const labels = ['Part 1 · Before','Part 2 · The Shift','Part 3 · What\'s Still There'];
+  const twEl = document.getElementById('summary-takeaways');
+  const twItems = takeawayIds.map((id,i)=>{
+    const v = load(id);
+    return v ? `<div class="summary-item"><div class="summary-item-label">${labels[i]}</div><div class="summary-item-val">${v}</div></div>` : '';
+  }).filter(Boolean).join('');
+  twEl.innerHTML = twItems || '<p class="summary-empty">No checkpoints recorded yet.</p>';
+
+  const reflectMap = [
+    {id:'s1_q1',label:'Who was she?'},
+    {id:'s1_q2',label:'What did she believe about herself?'},
+    {id:'s2_q3',label:'When did you first notice the shift?'},
+    {id:'s2_q5',label:'What has quietly changed?'},
+    {id:'s3_q6',label:'What would you have back?'},
+    {id:'s3_q7',label:'A moment you felt like yourself again'},
+    {id:'s3_q8',label:'Is she still reachable?'},
+  ];
+  const rfEl = document.getElementById('summary-reflections');
+  const rfItems = reflectMap.map(({id,label})=>{
+    const v = load(id);
+    return v ? `<div class="summary-item"><div class="summary-item-label">${label}</div><div class="summary-item-val">${v}</div></div>` : '';
+  }).filter(Boolean).join('');
+  rfEl.innerHTML = rfItems || '<p class="summary-empty">No reflections recorded yet.</p>';
+}
+
+updateProgress();
+</script>
+</body>
+</html>
